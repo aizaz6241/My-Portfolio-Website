@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import RevealOnScroll from "../RevealOnScroll";
 
 const experiences = [
   {
@@ -130,88 +131,86 @@ export default function Experience() {
 
           <div className="space-y-8">
             {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className="relative pl-0 md:pl-20"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="absolute left-6 top-6 w-5 h-5 rounded-full bg-cyan-500 border-4 border-white dark:border-gray-950 hidden md:block" />
+              <RevealOnScroll key={index} delay={index * 200}>
+                <div className="relative pl-0 md:pl-20">
+                  <div className="absolute left-6 top-6 w-5 h-5 rounded-full bg-cyan-500 border-4 border-white dark:border-gray-950 hidden md:block" />
 
-                <div className="group p-8 rounded-2xl bg-white/80 dark:bg-gray-900/40 backdrop-blur-sm border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
-                      <Briefcase size={24} />
+                  <div className="group p-8 rounded-2xl bg-white/80 dark:bg-gray-900/40 backdrop-blur-sm border border-gray-200 dark:border-gray-800 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
+                        <Briefcase size={24} />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                          {exp.title}
+                        </h3>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                          <p className="text-cyan-400 font-medium">
+                            {exp.company}
+                          </p>
+                          <span className="hidden sm:inline text-gray-600">
+                            •
+                          </span>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">
+                            {exp.startDate} – {exp.endDate}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                        {exp.title}
-                      </h3>
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-                        <p className="text-cyan-400 font-medium">
-                          {exp.company}
-                        </p>
-                        <span className="hidden sm:inline text-gray-600">
-                          •
-                        </span>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                          {exp.startDate} – {exp.endDate}
-                        </p>
+
+                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                      {exp.description}
+                    </p>
+
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                          Key Responsibilities:
+                        </h4>
+                        <ul className="space-y-1">
+                          {exp.responsibilities.map((resp, i) => (
+                            <li
+                              key={i}
+                              className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2"
+                            >
+                              <span className="text-cyan-400 mt-1">•</span>
+                              <span>{resp}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                          Key Achievements:
+                        </h4>
+                        <ul className="space-y-1">
+                          {exp.achievements.map((achievement, i) => (
+                            <li
+                              key={i}
+                              className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2"
+                            >
+                              <span className="text-cyan-400 mt-1">✓</span>
+                              <span>{achievement}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {exp.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-3 py-1 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400 text-xs font-medium border border-cyan-200 dark:border-cyan-500/20"
+                          >
+                            {tech}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </div>
-
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    {exp.description}
-                  </p>
-
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                        Key Responsibilities:
-                      </h4>
-                      <ul className="space-y-1">
-                        {exp.responsibilities.map((resp, i) => (
-                          <li
-                            key={i}
-                            className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2"
-                          >
-                            <span className="text-cyan-400 mt-1">•</span>
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                        Key Achievements:
-                      </h4>
-                      <ul className="space-y-1">
-                        {exp.achievements.map((achievement, i) => (
-                          <li
-                            key={i}
-                            className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2"
-                          >
-                            <span className="text-cyan-400 mt-1">✓</span>
-                            <span>{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {exp.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400 text-xs font-medium border border-cyan-200 dark:border-cyan-500/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
